@@ -52,6 +52,8 @@ This selects all records from the data_point_definitions table in the example_cl
 
 We also maintain realtime tables, which contain near-real-time data. These should only be used when specifically requested, as they are more resource-intensive and may have slightly different consistency guarantees.
 
+How current each is: the tables refresh at least once an hour, so they can be up to an hour behind. A `_realtime` view adds the changes since the last refresh, so it is within minutes. Prefer the table unless the question is about what is happening right now.
+
 To query the realtime version of a table, simply append _realtime to the table name.
 
 For example:
@@ -376,6 +378,8 @@ table: patient_profiles
 tables: patient_data (full audited history) and patient_data_latest (current value per field)
 
 These tables supersede the deprecated `patient_profiles` table. They hold patient profile fields and identifiers as individual, append-only, provenance-carrying values. `patient_data` keeps every version (one row per change); `patient_data_latest` exposes the current value per field. Both share the same schema.
+
+Both have realtime views with the same schema: `patient_data_realtime` and `patient_data_latest_realtime`.
 
 A "field" is identified by `data_point_definition_id`:
 - `patient_profile:<field>` — a profile field, e.g. `patient_profile:email`, `patient_profile:first_name` (the `key` column holds the bare field name, e.g. `email`, and `data_source_id` is `patient_profile`).
