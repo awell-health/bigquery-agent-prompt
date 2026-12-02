@@ -26,6 +26,7 @@ worked query patterns live in **`PROMPT.md`** next to this file.
   `` `awell-production.example_clinic.data_point_definitions` ``.
 - **Realtime views:** append `_realtime` to a table name *only* when the user
   explicitly needs near-real-time data — these are more resource-intensive.
+  Tables refresh at least hourly; `_realtime` views are within minutes.
 - **Data points are collected multiple times.** Usually take the latest value
   with `MAX_BY(value, date)`; see the worked example in `PROMPT.md`.
 - **Read as little patient data as the question needs.** These datasets hold
